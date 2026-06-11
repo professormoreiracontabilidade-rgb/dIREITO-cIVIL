@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direito Civil e Empresarial - Professor Moreira Mobile</title>
+<style>
+:root {
+  --azul:#082b5f; --azul2:#0f4fa8; --laranja:#ff8a00; --verde:#0f9d58;
+  --vermelho:#d93025; --fundo:#f4f7fb; --card:#ffffff; --texto:#111827;
+  --rosa:#fff0f5; --azulclaro:#eaf3ff;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background:var(--fundo); color:var(--texto); }
+.lock {
+  position: fixed; inset:0; z-index:99; background:linear-gradient(160deg,#061f45,#0f4fa8);
+  display:flex; align-items:center; justify-content:center; padding:22px;
+}
+.lockbox { width:100%; max-width:430px; background:#fff; border-radius:28px; padding:24px; box-shadow:0 20px 50px #0007; text-align:center; }
+.badge { display:inline-block; background:var(--laranja); color:#fff; padding:8px 14px; border-radius:999px; font-weight:800; margin-bottom:12px; }
+.lock h1 { color:var(--azul); margin:8px 0; font-size:25px; line-height:1.15; }
+.lock p { color:#374151; font-size:16px; line-height:1.45; }
+input { width:100%; padding:16px; border:2px solid #d1d5db; border-radius:16px; font-size:18px; margin:12px 0; }
+button { border:0; border-radius:16px; padding:14px 16px; font-size:16px; font-weight:800; cursor:pointer; }
+.btnPrimary { background:var(--azul); color:#fff; width:100%; }
+.btnWhats { background:#20b45b; color:#fff; width:100%; margin-top:10px; }
+.btnSmall { background:#e5e7eb; color:#111827; }
+.btnNext { background:var(--azul2); color:white; }
+.btnBack { background:#e8eef8; color:var(--azul); }
+header {
+  position:sticky; top:0; z-index:10; background:var(--azul); color:#fff; padding:12px 14px;
+  box-shadow:0 4px 14px #0002;
+}
+header .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+header h2 { font-size:16px; margin:0; line-height:1.25; }
+header small { display:block; opacity:.9; margin-top:3px; }
+.tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:10px; background:#fff; position:sticky; top:68px; z-index:9; box-shadow:0 3px 10px #0001; }
+.tabs button { padding:12px 8px; font-size:14px; background:#edf2fb; color:var(--azul); }
+.tabs button.active { background:var(--laranja); color:#fff; }
+main { padding:14px; max-width:760px; margin:auto; padding-bottom:90px; }
+.section { display:none; }
+.section.active { display:block; animation:fade .2s ease-in; }
+@keyframes fade { from{opacity:.4;transform:translateY(6px)} to{opacity:1;transform:none} }
+.card { background:#fff; border-radius:22px; padding:18px; margin:12px 0; box-shadow:0 8px 20px #0b1f4512; border:1px solid #e5e7eb; }
+.card h3 { color:var(--azul); margin:0 0 10px; font-size:21px; }
+.item { background:#f8fafc; border-left:6px solid var(--azul2); padding:12px; border-radius:12px; margin:9px 0; font-size:17px; line-height:1.45; }
+.macete { background:#fff7e8; border-left-color:var(--laranja); font-weight:800; }
+.progress { height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin:10px 0; }
+.bar { height:100%; background:var(--laranja); width:0%; transition:.25s; }
+.flashWrap { perspective:1000px; min-height:360px; }
+.flash { position:relative; width:100%; min-height:345px; transform-style:preserve-3d; transition:transform .5s; cursor:pointer; }
+.flash.flipped { transform:rotateY(180deg); }
+.face { position:absolute; inset:0; backface-visibility:hidden; border-radius:26px; padding:24px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; box-shadow:0 10px 24px #0b1f4522; }
+.front { background:var(--rosa); border:3px solid #ffd0e2; }
+.back { background:var(--azulclaro); border:3px solid #b9d7ff; transform:rotateY(180deg); }
+.face .label { color:var(--azul); font-size:14px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; margin-bottom:12px; }
+.face .txt { font-size:24px; line-height:1.25; font-weight:800; }
+.nav { display:flex; gap:10px; margin-top:14px; }
+.nav button { flex:1; }
+.counter { text-align:center; color:#4b5563; font-weight:800; margin:8px 0; }
+.quizCard .qtitle { font-size:14px; color:var(--azul2); font-weight:900; text-transform:uppercase; }
+.quizCard h3 { font-size:21px; line-height:1.3; }
+.opt { display:block; width:100%; text-align:left; background:#f8fafc; border:2px solid #e5e7eb; border-radius:16px; padding:14px; margin:10px 0; font-size:16px; font-weight:700; }
+.opt.selected { border-color:var(--azul2); background:#eaf3ff; }
+.opt.correct { border-color:var(--verde); background:#e9f8ef; }
+.opt.wrong { border-color:var(--vermelho); background:#fdeceb; }
+.comment { background:#fff7e8; border:2px dashed var(--laranja); padding:16px; border-radius:18px; line-height:1.5; font-size:17px; }
+.footerNav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ddd; padding:10px; display:flex; gap:8px; z-index:20; }
+.footerNav button { flex:1; font-size:13px; padding:12px 6px; }
+.hidden { display:none !important; }
+.resultBox { text-align:center; }
+.score { font-size:42px; font-weight:900; color:var(--azul); }
+@media (max-width:390px) {
+  .face .txt { font-size:21px; }
+  header h2 { font-size:14px; }
+  .tabs { top:62px; }
+}
+</style>
+</head>
+<body>
+<div id="lock" class="lock">
+  <div class="lockbox">
+    <div class="badge">Professor Moreira Mobile</div>
+    <h1>Direito Civil e Empresarial</h1>
+    <p>Digite seu nome para liberar o mapa, os flashcards e o quiz.</p>
+    <input id="studentName" placeholder="Nome do aluno" autocomplete="name">
+    <button class="btnWhats" onclick="unlockAndSend()">Enviar nome para o WhatsApp e começar</button>
+    <p style="font-size:13px;color:#6b7280">Curso de Contabilidade Professor Moreira • WhatsApp: (61) 98532-3574</p>
+  </div>
+</div>
+
+<header>
+  <div class="top">
+    <div>
+      <h2>Curso de Contabilidade Professor Moreira</h2>
+      <small>Direito Civil e Empresarial • FGV/CFC</small>
+    </div>
+    <button class="btnSmall" onclick="restartAll()">Reiniciar</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button id="tabMap" class="active" onclick="showSection('map')">Mapa</button>
+  <button id="tabFlash" onclick="showSection('flash')">Flashcards</button>
+  <button id="tabQuiz" onclick="showSection('quiz')">Quiz</button>
+</div>
+
+<main>
+  <section id="map" class="section active"></section>
+
+  <section id="flash" class="section">
+    <div class="card">
+      <h3>Flashcards de Revisão</h3>
+      <p>Toque no cartão para virar. Use avançar e voltar para revisar.</p>
+      <div class="progress"><div id="flashBar" class="bar"></div></div>
+      <div id="flashCounter" class="counter"></div>
+      <div class="flashWrap">
+        <div id="flashCard" class="flash" onclick="flipCard()">
+          <div class="face front"><div class="label">Pergunta</div><div id="flashFront" class="txt"></div></div>
+          <div class="face back"><div class="label">Resposta</div><div id="flashBack" class="txt"></div></div>
+        </div>
+      </div>
+      <div class="nav">
+        <button class="btnBack" onclick="prevFlash()">Voltar</button>
+        <button class="btnNext" onclick="nextFlash()">Avançar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="section">
+    <div class="card quizCard" id="quizBox"></div>
+  </section>
+</main>
+
+<div class="footerNav">
+  <button onclick="showSection('map')">📚 Mapa</button>
+  <button onclick="showSection('flash')">🃏 Flashcard</button>
+  <button onclick="showSection('quiz')">✅ Quiz</button>
+</div>
+
+<script>
+const DATA = {"cards": [{"front": "De acordo com a capacidade civil, qual a classificação jurídica de um menor de 16 anos?", "back": "Absolutamente incapaz."}, {"front": "Qual o mnemônico utilizado para memorizar as idades de incapacidade absoluta e relativa?", "back": "16 ABS | 18 REL."}, {"front": "O menor de 16 anos, por ser absolutamente incapaz, deve ser _____ para praticar atos da vida civil.", "back": "Representado."}, {"front": "Qual a situação jurídica da pessoa que possui entre 16 e 18 anos incompletos?", "back": "Relativamente incapaz."}, {"front": "Diferente do absolutamente incapaz, o relativamente incapaz necessita de _____ para a prática de atos civis.", "back": "Assistência."}, {"front": "A partir de qual idade a pessoa é considerada plenamente capaz no Direito Civil?", "back": "18 anos ou mais."}, {"front": "O que define o instituto da emancipação?", "back": "A antecipação da capacidade civil plena antes dos 18 anos."}, {"front": "Qual o efeito jurídico imediato da emancipação para o menor de 18 anos?", "back": "Ele passa a ter capacidade civil plena."}, {"front": "No mnemônico CCEG sobre as formas de emancipação, o que representa a letra 'C' inicial?", "back": "Casamento."}, {"front": "No mnemônico CCEG sobre as formas de emancipação, o que representa a segunda letra 'C'?", "back": "Colação de grau em curso superior."}, {"front": "No mnemônico CCEG sobre as formas de emancipação, o que representa a letra 'E'?", "back": "Economia própria."}, {"front": "No mnemônico CCEG sobre as formas de emancipação, o que representa a letra 'G'?", "back": "Grant (Concessão dos pais)."}, {"front": "Verdadeiro ou Falso: Após a emancipação, o menor continua juridicamente como relativamente incapaz.", "back": "Falso (ele adquire capacidade plena)."}, {"front": "Como se denomina o fenômeno jurídico em que duas ou mais pessoas falecem no mesmo evento sem possibilidade de identificar a ordem das mortes?", "back": "Comoriência."}, {"front": "Qual a presunção legal adotada nos casos de comoriência?", "back": "Presunção de morte simultânea."}, {"front": "Cite dois exemplos de eventos típicos citados para a ocorrência de comoriência.", "back": "Acidente aéreo e naufrágio."}, {"front": "Qual o mnemônico para lembrar o significado de comoriência?", "back": "Comoriência = Morte junta."}, {"front": "Na comoriência, a lei estabelece uma ordem sucessória entre os falecidos?", "back": "Não, pois presume-se o falecimento simultâneo."}, {"front": "Defina o conceito de prescrição no Direito Civil.", "back": "Perda da pretensão de exigir judicialmente um direito pelo decurso do tempo."}, {"front": "Qual a regra fundamental sobre o momento permitido para a renúncia à prescrição?", "back": "Somente após o prazo prescricional estar consumado."}, {"front": "A renúncia à prescrição pode ocorrer antes do decurso do prazo?", "back": "Não, a renúncia prévia é proibida."}, {"front": "De acordo com o Art. 966 do Código Civil, quem é considerado empresário?", "back": "Quem exerce profissionalmente atividade econômica organizada para produção ou circulação de bens ou serviços."}, {"front": "Qual o mnemônico que resume os requisitos do conceito de empresário?", "back": "PECOB."}, {"front": "No mnemônico PECOB, o que representa a letra 'P'?", "back": "Profissionalismo (ou Profissional)."}, {"front": "No mnemônico PECOB, o que representa a letra 'E'?", "back": "Econômica (atividade econômica)."}, {"front": "No mnemônico PECOB, o que representam as letras 'C' e 'O'?", "back": "Circulação/Produção e Organizada."}, {"front": "No mnemônico PECOB, o que representa a letra 'B'?", "back": "Bens ou serviços."}, {"front": "Quais as três principais funções práticas do empresário mencionadas na 'tradução para a prova'?", "back": "Assumir riscos, buscar lucro e organizar fatores de produção."}, {"front": "Regra geral: Profissionais intelectuais (como médicos e advogados) são considerados empresários?", "back": "Não."}, {"front": "Sob qual condição um profissional intelectual passa a ser considerado empresário?", "back": "Quando o exercício da profissão constituir elemento de empresa."}, {"front": "Um médico que atende sozinho em seu consultório é considerado empresário?", "back": "Não (é profissional intelectual)."}, {"front": "Por que um hospital estruturado é considerado empresa, mesmo prestando serviços médicos?", "back": "Porque a atividade intelectual se torna apenas um elemento de uma estrutura organizada."}, {"front": "Qual o mnemônico para distinguir o profissional intelectual do empresário?", "back": "Intelectual sozinho = Não empresário; Empresa organizada = Empresário."}, {"front": "Qual o limite de receita bruta anual para o enquadramento como Microempresa (ME)?", "back": "Até $R\\$ 360.000,00$."}, {"front": "Qual o mnemônico sugerido para lembrar o conceito de ME?", "back": "ME = Menor Empresa."}, {"front": "Para ser considerada Empresa de Pequeno Porte (EPP), a receita bruta anual deve estar entre quais valores?", "back": "Acima de $R\\$ 360.000,00$ até $R\\$ 4.800.000,00$."}, {"front": "Complete: A renúncia da prescrição só é válida se ocorrer _____ da sua consumação.", "back": "Depois."}, {"front": "O que significa dizer que uma atividade empresarial é 'organizada'?", "back": "Significa que ela organiza os fatores de produção para funcionar."}, {"front": "Qual o limite máximo de faturamento anual para uma EPP?", "back": "$R\\$ 4,8$ milhões."}, {"front": "O mnemônico '16 ABS → 18 REL' refere-se a qual tema do Direito Civil?", "back": "Capacidade Civil."}], "quiz": [{"q": "Com base nas regras de capacidade civil, um menor de 16 anos é enquadrado em qual situação jurídica?", "opts": ["Relativamente incapaz, necessitando de assistência.", "Absolutamente incapaz, necessitando de representação.", "Plenamente capaz para atos do cotidiano.", "Relativamente incapaz e necessitando de representação."], "ans": 1, "com": "O menor de 16 anos é absolutamente incapaz e precisa ser representado para praticar atos da vida civil."}, {"q": "Um jovem que tenha idade maior que 16 e menor que 18 anos possui qual classificação jurídica para a prática dos atos da vida civil?", "opts": ["Absolutamente incapaz.", "Plenamente capaz.", "Relativamente incapaz, necessitando de assistência.", "Absolutamente incapaz, necessitando de representação."], "ans": 2, "com": "Entre 16 e 18 anos, a pessoa é relativamente incapaz e necessita de assistência."}, {"q": "A emancipação é o instituto que antecipa a capacidade civil plena antes de a pessoa atingir os 18 anos. Qual afirmação é incorreta?", "opts": ["O menor emancipado passa a ter capacidade civil plena.", "A emancipação garante que o menor seja considerado capaz para os atos da vida civil.", "O menor emancipado continua sendo relativamente incapaz.", "O casamento é considerado uma das formas válidas de emancipação."], "ans": 2, "com": "A pegadinha é dizer que o emancipado continua relativamente incapaz. Emancipação gera capacidade civil plena."}, {"q": "As formas mais cobradas de emancipação podem ser lembradas pelo mnemônico CCEG. Assinale a alternativa que NÃO faz parte dele.", "opts": ["Casamento.", "Colação de grau em curso superior.", "Economia própria.", "Concessão judicial baseada exclusivamente na idade."], "ans": 3, "com": "CCEG: casamento, colação de grau, economia própria e concessão dos pais."}, {"q": "Na comoriência, quando duas ou mais pessoas morrem no mesmo evento e não se sabe quem faleceu primeiro, a lei presume:", "opts": ["Morte da pessoa mais velha primeiro.", "Falecimento simultâneo das vítimas.", "Morte da pessoa mais nova primeiro.", "Ordem sucessória para facilitar a herança."], "ans": 1, "com": "Na comoriência, presume-se morte simultânea. Macete: comoriência = morte junta."}, {"q": "Em relação à comoriência, assinale a alternativa correta.", "opts": ["A lei tenta estabelecer rigorosamente uma ordem sucessória.", "A lei presume quem morreu antes com base em perícia técnica obrigatória.", "A lei não presume quem morreu antes e nem tenta estabelecer ordem sucessória.", "A presunção só se aplica a naufrágios marítimos."], "ans": 2, "com": "A regra é objetiva: se não se sabe quem morreu primeiro, presume-se morte simultânea."}, {"q": "Sobre a renúncia à prescrição, assinale a opção correta.", "opts": ["Pode ocorrer antes da consumação do prazo prescricional.", "Não pode ocorrer em nenhuma hipótese.", "Somente pode ocorrer após consumado o prazo prescricional.", "Depende sempre de aprovação prévia de um juiz."], "ans": 2, "com": "A renúncia à prescrição só é possível depois que a prescrição já se consumou."}, {"q": "Uma pessoa com dívida prescrita decide abrir mão da prescrição. De acordo com a regra fundamental:", "opts": ["Pode abrir mão, mas apenas depois que a prescrição já ocorreu.", "Não tem o direito de renunciar à prescrição.", "Só pode renunciar se o prazo ainda estiver correndo.", "A renúncia prévia é sempre permitida nos contratos."], "ans": 0, "com": "Prescreveu, pode renunciar. Não prescreveu, não pode renunciar."}, {"q": "Nos termos do Art. 966 do Código Civil, empresário é:", "opts": ["Quem exerce atividade esporádica com fins econômicos.", "Quem exerce profissionalmente atividade econômica organizada para produção ou circulação de bens ou serviços.", "Quem atua de forma não organizada para vender bens.", "Quem exerce atividade exclusivamente intelectual sem constituir elemento de empresa."], "ans": 1, "com": "Empresário exige profissionalismo, atividade econômica, organização e produção ou circulação de bens ou serviços."}, {"q": "No mnemônico PECOB, a letra O representa:", "opts": ["Onerosa.", "Ocasional.", "Organizada.", "Obrigatória."], "ans": 2, "com": "PECOB: Profissional, Econômica, Circulação ou produção, Organizada, Bens ou serviços."}, {"q": "Qual situação NÃO se enquadra na postura típica de empresário?", "opts": ["Assumir riscos do negócio.", "Organizar fatores de produção.", "Atuar profissionalmente buscando lucro.", "Exercer estritamente profissão intelectual de forma individual."], "ans": 3, "com": "Profissional intelectual atuando individualmente, em regra, não é empresário."}, {"q": "Profissionais intelectuais passam a ser considerados empresários quando:", "opts": ["A atividade se transforma em elemento de empresa.", "Obtêm receita anual superior a R$ 360.000,00.", "Trabalham de maneira estritamente intelectual e individual.", "São emancipados aos 16 anos por casamento."], "ans": 0, "com": "A exceção dos profissionais intelectuais ocorre quando há elemento de empresa."}, {"q": "Um médico sozinho em consultório não é empresário. Se organiza um hospital com ampla estrutura empresarial, ele:", "opts": ["Permanece não empresário.", "Passa a ser considerado empresário.", "Será apenas profissional intelectual.", "Precisará de representação para contratos."], "ans": 1, "com": "Hospital com estrutura empresarial caracteriza elemento de empresa."}, {"q": "Para ser classificada como Microempresa (ME), a receita bruta anual deve ser:", "opts": ["Até R$ 360.000,00.", "Acima de R$ 360.000,00.", "Até R$ 4.800.000,00.", "Mais de R$ 4.800.000,00."], "ans": 0, "com": "ME = até R$ 360 mil. Macete: ME = Menor Empresa."}, {"q": "A Empresa de Pequeno Porte (EPP) é caracterizada por receita bruta anual:", "opts": ["Até R$ 360.000,00.", "Acima de R$ 360.000,00 e até R$ 4.800.000,00.", "Somente acima de R$ 4.800.000,00.", "Exatamente R$ 360.000,00."], "ans": 1, "com": "EPP: superior a R$ 360 mil e até R$ 4,8 milhões."}, {"q": "Qual mnemônico reflete corretamente a capacidade civil?", "opts": ["16 REL | 18 ABS.", "COMORIÊNCIA = PECOB.", "16 ABS | 18 REL.", "ME = EPP."], "ans": 2, "com": "Menor de 16: absolutamente incapaz. Entre 16 e 18: relativamente incapaz."}, {"q": "Em um naufrágio, sem possibilidade de saber quem morreu primeiro, aplica-se a regra da comoriência. O conceito central é:", "opts": ["Renúncia após consumação do acidente.", "Morte junta, com presunção legal de morte simultânea.", "Antecipação da capacidade civil.", "Elemento de empresa no transporte marítimo."], "ans": 1, "com": "Comoriência = morte junta. A lei presume falecimento simultâneo."}, {"q": "Uma renúncia previamente assinada antes do prazo prescricional vencer seria:", "opts": ["Antecipação legal de capacidade plena.", "Válida se o contratado fosse profissional intelectual.", "Inválida, pois a renúncia só pode ocorrer após consumado o prazo.", "Válida porque a prescrição é livremente ajustável antes do prazo."], "ans": 2, "com": "Renúncia prévia à prescrição não vale. Só depois de consumada."}, {"q": "No mnemônico PECOB, as letras C e B significam:", "opts": ["Concessão e bens de capital.", "Circulação ou produção e bens ou serviços.", "Colação de grau e bens de luxo.", "Casamento e bens materiais estruturados."], "ans": 1, "com": "PECOB: C = circulação ou produção; B = bens ou serviços."}, {"q": "No macete final de faturamento, a alternativa correta é:", "opts": ["ME = 360 mil | EPP = 4,8 milhões.", "ME = 4,8 milhões | EPP = 360 mil.", "ME e EPP possuem limites de R$ 360 mil.", "ME e EPP atuam livres de limite até R$ 4,8 milhões."], "ans": 0, "com": "ME até R$ 360 mil; EPP acima de R$ 360 mil até R$ 4,8 milhões."}], "mapSections": [["Direito Civil — Capacidade Civil", ["Menor de 16 anos: absolutamente incapaz.", "Necessita de representação.", "Maior de 16 e menor de 18: relativamente incapaz.", "Necessita de assistência.", "Mnemônico: 16 ABS | 18 REL."]], ["Emancipação", ["É a antecipação da capacidade civil plena antes dos 18 anos.", "Após a emancipação, o menor passa a ser capaz para os atos da vida civil.", "Formas mais cobradas: casamento, colação de grau, economia própria e concessão dos pais.", "Mnemônico: CCEG.", "Pegadinha: menor emancipado NÃO continua relativamente incapaz."]], ["Comoriência", ["Ocorre quando duas ou mais pessoas morrem no mesmo evento.", "Não é possível saber quem morreu primeiro.", "A lei presume morte simultânea.", "Não presume quem morreu antes.", "Mnemônico: comoriência = morte junta."]], ["Prescrição", ["É a perda da pretensão de exigir judicialmente um direito pelo decurso do tempo.", "A renúncia à prescrição somente pode ocorrer depois de consumado o prazo prescricional.", "Não existe renúncia prévia válida.", "Macete: prescreveu, pode renunciar; não prescreveu, não pode renunciar."]], ["Direito Empresarial — Empresário", ["Art. 966 do Código Civil.", "Empresário exerce profissionalmente atividade econômica organizada.", "Finalidade: produção ou circulação de bens ou serviços.", "Mnemônico: PECOB.", "P = profissional; E = econômica; C = circulação ou produção; O = organizada; B = bens ou serviços."]], ["Profissionais Intelectuais", ["Médico, advogado, contador, professor e dentista, em regra, não são empresários.", "Exceção: quando a atividade constitui elemento de empresa.", "Médico sozinho em consultório: não empresário.", "Hospital estruturado: empresário.", "Macete: intelectual sozinho não é empresário; empresa organizada é empresário."]], ["ME e EPP", ["Microempresa: receita bruta anual até R$ 360.000,00.", "Empresa de Pequeno Porte: acima de R$ 360.000,00 até R$ 4.800.000,00.", "Macete: ME = Menor Empresa.", "Resumo: ME até 360 mil; EPP até 4,8 milhões."]], ["Resumão de Véspera", ["16 ABS → 18 REL → emancipação = capaz.", "Comoriência = morrem juntos.", "Prescreveu → pode renunciar.", "Empresário = PECOB.", "Profissional intelectual não é empresário, salvo elemento de empresa.", "ME = 360 mil; EPP = 4,8 milhões."]]]};
+let currentSection = 'map';
+let flashIndex = parseInt(localStorage.getItem('pm_flashIndex') || '0');
+let flashFlipped = false;
+let quizIndex = parseInt(localStorage.getItem('pm_quizIndex') || '0');
+let quizMode = localStorage.getItem('pm_quizMode') || 'question';
+let answers = JSON.parse(localStorage.getItem('pm_answers') || '{}');
+
+function save() {
+  localStorage.setItem('pm_flashIndex', flashIndex);
+  localStorage.setItem('pm_quizIndex', quizIndex);
+  localStorage.setItem('pm_quizMode', quizMode);
+  localStorage.setItem('pm_answers', JSON.stringify(answers));
+}
+
+function unlockAndSend() {
+  const name = document.getElementById('studentName').value.trim();
+  if(!name) { alert('Digite seu nome para começar.'); return; }
+  localStorage.setItem('pm_studentName', name);
+  document.getElementById('lock').classList.add('hidden');
+  const msg = encodeURIComponent('Olá, Professor Moreira! Eu, ' + name + ', iniciei a atividade de Direito Civil e Empresarial.');
+  window.open('https://wa.me/5561985323574?text=' + msg, '_blank');
+}
+
+function checkLock() {
+  const name = localStorage.getItem('pm_studentName');
+  if(name) document.getElementById('lock').classList.add('hidden');
+}
+
+function showSection(id) {
+  currentSection = id;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab' + id.charAt(0).toUpperCase() + id.slice(1)).classList.add('active');
+  if(id==='flash') renderFlash();
+  if(id==='quiz') renderQuiz();
+}
+
+function renderMap() {
+  const box = document.getElementById('map');
+  box.innerHTML = `<div class="card"><h3>Mapa Textual Matador</h3><p>Revisão rápida com pegadinhas, mnemônicos e pontos de prova.</p></div>`;
+  DATA.mapSections.forEach(sec => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    const title = document.createElement('h3');
+    title.textContent = sec[0];
+    div.appendChild(title);
+    sec[1].forEach((txt, i) => {
+      const item = document.createElement('div');
+      item.className = 'item ' + (txt.toLowerCase().includes('mnemônico') || txt.toLowerCase().includes('macete') || txt.includes('→') ? 'macete' : '');
+      item.textContent = txt;
+      div.appendChild(item);
+    });
+    box.appendChild(div);
+  });
+}
+
+function renderFlash() {
+  if(flashIndex < 0) flashIndex = 0;
+  if(flashIndex >= DATA.cards.length) flashIndex = DATA.cards.length - 1;
+  const c = DATA.cards[flashIndex];
+  document.getElementById('flashFront').textContent = c.front;
+  document.getElementById('flashBack').textContent = c.back;
+  document.getElementById('flashCounter').textContent = (flashIndex+1) + ' de ' + DATA.cards.length;
+  document.getElementById('flashBar').style.width = ((flashIndex+1)/DATA.cards.length*100) + '%';
+  const card = document.getElementById('flashCard');
+  card.classList.remove('flipped');
+  flashFlipped = false;
+  save();
+}
+function flipCard() {
+  flashFlipped = !flashFlipped;
+  document.getElementById('flashCard').classList.toggle('flipped', flashFlipped);
+}
+function nextFlash() { if(flashIndex < DATA.cards.length-1) flashIndex++; renderFlash(); }
+function prevFlash() { if(flashIndex > 0) flashIndex--; renderFlash(); }
+
+function letter(i) { return ['A','B','C','D','E'][i]; }
+
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  if(quizIndex >= DATA.quiz.length) return renderResult();
+  const q = DATA.quiz[quizIndex];
+  const chosen = answers[quizIndex];
+  const pct = ((quizIndex + (quizMode==='comment'?1:0))/DATA.quiz.length*100).toFixed(0);
+  if(quizMode === 'question') {
+    box.innerHTML = `
+      <div class="qtitle">Questão ${quizIndex+1} de ${DATA.quiz.length}</div>
+      <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+      <h3>${q.q}</h3>
+      <div id="opts"></div>
+      <div class="nav">
+        <button class="btnBack" onclick="prevQuiz()">Voltar</button>
+        <button class="btnNext" onclick="goComment()">Ver comentário</button>
+      </div>`;
+    const opts = document.getElementById('opts');
+    q.opts.forEach((op, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt' + (chosen === i ? ' selected' : '');
+      b.textContent = letter(i) + ') ' + op;
+      b.onclick = () => { answers[quizIndex] = i; save(); renderQuiz(); };
+      opts.appendChild(b);
+    });
+  } else {
+    const ok = chosen === q.ans;
+    box.innerHTML = `
+      <div class="qtitle">Comentário da Questão ${quizIndex+1}</div>
+      <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+      <h3>${ok ? '✅ Você acertou!' : '❌ Atenção à pegadinha!'}</h3>
+      <div id="answerOpts"></div>
+      <div class="comment"><strong>Gabarito: ${letter(q.ans)}</strong><br><br>${q.com}</div>
+      <div class="nav">
+        <button class="btnBack" onclick="quizMode='question'; save(); renderQuiz();">Voltar para questão</button>
+        <button class="btnNext" onclick="nextQuiz()">Próxima</button>
+      </div>`;
+    const opts = document.getElementById('answerOpts');
+    q.opts.forEach((op, i) => {
+      const b = document.createElement('div');
+      b.className = 'opt ' + (i === q.ans ? 'correct' : (chosen === i ? 'wrong' : ''));
+      b.textContent = letter(i) + ') ' + op;
+      opts.appendChild(b);
+    });
+  }
+}
+
+function goComment() {
+  if(answers[quizIndex] === undefined) { alert('Marque uma alternativa antes de ver o comentário.'); return; }
+  quizMode = 'comment'; save(); renderQuiz();
+}
+function nextQuiz() { quizIndex++; quizMode='question'; save(); renderQuiz(); }
+function prevQuiz() {
+  if(quizMode === 'comment') { quizMode='question'; }
+  else if(quizIndex > 0) { quizIndex--; quizMode='comment'; }
+  save(); renderQuiz();
+}
+function renderResult() {
+  const box = document.getElementById('quizBox');
+  let acertos = 0;
+  DATA.quiz.forEach((q,i)=>{ if(answers[i] === q.ans) acertos++; });
+  box.innerHTML = `
+    <div class="resultBox">
+      <h3>Resultado Final</h3>
+      <div class="score">${acertos}/${DATA.quiz.length}</div>
+      <p>Atividade concluída. Revise os comentários das questões que errou.</p>
+      <button class="btnWhats" onclick="sendResult()">Enviar resultado para o WhatsApp</button>
+      <button class="btnPrimary" style="margin-top:10px" onclick="restartQuiz()">Refazer Quiz</button>
+    </div>`;
+}
+function sendResult() {
+  const name = localStorage.getItem('pm_studentName') || 'Aluno';
+  let acertos = 0;
+  DATA.quiz.forEach((q,i)=>{ if(answers[i] === q.ans) acertos++; });
+  const msg = encodeURIComponent('Olá, Professor Moreira! Eu, ' + name + ', concluí o quiz de Direito Civil e Empresarial. Resultado: ' + acertos + '/' + DATA.quiz.length + '.');
+  window.open('https://wa.me/5561985323574?text=' + msg, '_blank');
+}
+function restartQuiz() {
+  answers = {}; quizIndex = 0; quizMode='question'; save(); renderQuiz();
+}
+function restartAll() {
+  if(confirm('Deseja reiniciar flashcards e quiz?')) {
+    flashIndex=0; quizIndex=0; quizMode='question'; answers={}; save(); renderFlash(); renderQuiz();
+    showSection('map');
+  }
+}
+renderMap(); renderFlash(); renderQuiz(); checkLock();
+</script>
+</body>
+</html>
